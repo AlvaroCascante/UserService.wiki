@@ -20,7 +20,6 @@ Most endpoints require authentication via JWT tokens. Use the `/api/auth/login` 
 - [Profile Management](Profile-Management-Endpoints) - User profile management
 - [Application Management](Application-Management-Endpoints) - Application and role management
 - [Default Data Management](Default-Data-Management-Endpoints) - System default data
-- [Execution Tracking](Execution-Tracking-Endpoints) - Execution logs
 - [JWKS](JWKS-Endpoint) - Public key discovery
 
 ## Security Roles
