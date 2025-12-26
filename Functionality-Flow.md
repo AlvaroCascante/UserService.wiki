@@ -24,6 +24,21 @@ Applications are the top-level entities in the UserService that group roles and 
 ### Custom Applications
 You can create additional applications as needed for different services or modules in your system. 
 
+## Default Roles Assignment
+
+When a new application is created, default roles are automatically assigned to ensure proper initial configuration.  
+
+### Key Details:
+- **Default Roles Source**: Default roles are stored in the `DefaultData` table
+- **Assignment Trigger**:  Automatic assignment occurs during app creation
+- **Maintenance**: These default roles are maintained by the `SYSTEM` user
+- **Purpose**: Ensures that newly created applications have the necessary baseline roles configured immediately
+
+### Process Flow:
+1. New application creation initiated
+2. System queries `DefaultData` table for default roles
+3. Default roles are automatically assigned to the new application
+4. Assignment is recorded with `SYSTEM` user as the maintainer
 ---
 
 ## 2. Add Roles to the Application
