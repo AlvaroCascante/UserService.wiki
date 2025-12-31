@@ -72,7 +72,7 @@ Manage applications and their associated roles and users.
 | `/api/applications/{id}/role` | POST | SYSTEM | Add a role to an application |
 | `/api/applications/{id}/user` | POST | SYSTEM | Add a user to an application |
 | `/api/applications/{id}/user/{username}` | DELETE | SYSTEM | Remove user from an application |
-| `/api/applications/{id}/role/{roleId}` | DELETE | SYSTEM | Remove role from an application |
+| `/api/applications/{id}/role/{roleId}` | DELETE | SYSTEM | Remove role from an application (Also would remove all user/role for the app) |
 
 ---
 
