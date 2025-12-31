@@ -44,24 +44,8 @@ Paginated endpoints use the following query parameters:
 - `size`: Page size (default: 10)
 
 ## Resume 
-# API Endpoints Documentation
 
-This page provides a complete reference of all REST API endpoints available in the UserService application.
-
-## Table of Contents
-- [Authentication](#authentication)
-- [Applications](#applications)
-- [Users](#users)
-- [Persons](#persons)
-- [Addresses](#addresses)
-- [Phones](#phones)
-- [Profiles](#profiles)
-- [Default Data](#default-data)
-- [JWKS](#jwks)
-
----
-
-## Authentication
+### Authentication
 
 Endpoints for user authentication and password management.
 
@@ -74,7 +58,7 @@ Endpoints for user authentication and password management.
 
 ---
 
-## Applications
+### Applications
 
 Manage applications and their associated roles and users.
 
@@ -93,7 +77,7 @@ Manage applications and their associated roles and users.
 
 ---
 
-## Users
+### Users
 
 Manage user accounts and credentials.
 
@@ -109,7 +93,7 @@ Manage user accounts and credentials.
 
 ---
 
-## Persons
+### Persons
 
 Manage person entities and their personal information.
 
@@ -124,7 +108,7 @@ Manage person entities and their personal information.
 
 ---
 
-## Addresses
+### Addresses
 
 Manage addresses associated with persons.
 
@@ -136,7 +120,7 @@ Manage addresses associated with persons.
 
 ---
 
-## Phones
+### Phones
 
 Manage phone numbers associated with persons.
 
@@ -148,7 +132,7 @@ Manage phone numbers associated with persons.
 
 ---
 
-## Profiles
+### Profiles
 
 Manage user profiles associated with persons.
 
@@ -159,7 +143,7 @@ Manage user profiles associated with persons.
 
 ---
 
-## Default Data
+### Default Data
 
 Manage default/reference data used by the application.
 
@@ -174,7 +158,7 @@ Manage default/reference data used by the application.
 
 ---
 
-## JWKS
+### JWKS
 
 Public endpoint for JSON Web Key Set used in token validation.
 
@@ -184,15 +168,9 @@ Public endpoint for JSON Web Key Set used in token validation.
 
 ---
 
-## Authorization Notes
+### Authorization Notes
 
 - **None (public)**: No authentication required
 - **ADMIN**:  Requires ADMIN role
 - **SYSTEM**: Requires SYSTEM role
 - **ID ownership**: User must own the resource or have appropriate permissions verified through SecurityService
-
-## Common Parameters
-
-Most paginated endpoints support the following query parameters:
-- `page`: Page number (default: 0)
-- `size`: Page size (default: 10)
