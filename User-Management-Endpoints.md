@@ -1,30 +1,31 @@
 # User Management Endpoints
 
-Base path:  `/api/users`
+This page documents all endpoints related to user management in the UserService API.
 
-## GET /api/users/page
+## Base URL
+```
+/api/users
+```
 
-Get a paginated list of all users.
+## Endpoints
 
-**Authorization:** `ROLE_ADMIN` required
+### 1. Get Users Page (Paginated)
+
+**Endpoint:** `GET /api/users/page`
+
+**Authorization:** `@PreAuthorize("hasRole('ADMIN')")`
+
+**Description:** Retrieves a paginated list of all users. 
 
 **Query Parameters:**
-- `page` (optional): Page number (default:  0)
-- `size` (optional): Page size (default:  10)
+- `page` (optional, default: "0") - Page number
+- `size` (optional, default: "10") - Page size
 
-**Response:**
+**Response:** `200 OK`
 ```json
 {
   "data": {
-    "content": [
-      {
-        "id": "123e4567-e89b-12d3-a456-426614174000",
-        "username":  "johndoe",
-        "email":  "john@example.com",
-        "isActive": true,
-        "createdAt": "2025-01-01T10:00:00Z"
-      }
-    ],
+    "content": [... ],
     "page": 0,
     "size": 10,
     "totalElements": 100,
@@ -33,132 +34,217 @@ Get a paginated list of all users.
 }
 ```
 
-**Status Codes:**
-- `200 OK`: Success
-- `403 Forbidden`: Insufficient permissions
+**JSON View:** `User.UserList`
 
 ---
 
-## GET /api/users/{id}
+### 2. Get User by ID
 
-Get user details by ID.
+**Endpoint:** `GET /api/users/{id}`
 
-**Authorization:** User must have access to their own ID or be an admin
+**Authorization:** `@PreAuthorize("@securityService.canAccessIdUser(authentication, #id)")`
+
+**Description:** Retrieves a specific user by their UUID.
 
 **Path Parameters:**
-- `id`: User UUID
+- `id` (UUID) - User ID
 
-**Response:**
+**Response:** `200 OK`
 ```json
 {
   "data": {
-    "id": "123e4567-e89b-12d3-a456-426614174000",
-    "username": "johndoe",
-    "email": "john@example.com",
-    "isActive": true,
-    "person": {
-      "id": "223e4567-e89b-12d3-a456-426614174001",
-      "firstName": "John",
-      "lastName": "Doe"
-    },
-    "createdAt": "2025-01-01T10:00:00Z",
-    "updatedAt": "2025-01-15T14:30:00Z"
+    "id": "uuid",
+    "username": "john.doe",
+    "person": {... },
+    ... 
   }
 }
 ```
 
-**Status Codes:**
-- `200 OK`: Success
-- `403 Forbidden`: Access denied
-- `404 Not Found`: User not found
+**Error Response:** `404 Not Found` - User not found
+
+**JSON View:** `User.UserDetail`
 
 ---
 
-## GET /api/users/{idUser}/{idApplication}
+### 3. Get User Application Details
 
-Get user details including application-specific roles.
+**Endpoint:** `GET /api/users/{idUser}/{idApplication}`
 
-**Authorization:** User must have access to their own ID
+**Authorization:** `@PreAuthorize("@securityService.canAccessIdUser(authentication, #idUser)")`
+
+**Description:** Retrieves all application roles for a specific user and application.
 
 **Path Parameters:**
-- `idUser`: User UUID
-- `idApplication`: Application UUID
+- `idUser` (UUID) - User ID
+- `idApplication` (UUID) - Application ID
 
-**Response:**
+**Response:** `200 OK`
+```json
+{
+  "data": [...]
+}
+```
+
+**JSON View:** `User.UserDetail`
+
+---
+
+### 4. Get User by Username
+
+**Endpoint:** `GET /api/users/username/{username}`
+
+**Authorization:** `@PreAuthorize("hasRole('ADMIN')")`
+
+**Description:** Retrieves a user by their username.
+
+**Path Parameters:**
+- `username` (String) - Username
+
+**Response:** `200 OK`
 ```json
 {
   "data": {
-    "user": { },
-    "roles": ["ADMIN", "USER"]
+    "id": "uuid",
+    "username": "john.doe",
+    ... 
   }
 }
 ```
 
-**Status Codes:**
-- `200 OK`: Success
-- `403 Forbidden`: Access denied
-- `404 Not Found`: User or application not found
+**Error Response:** `404 Not Found` - User not found
+
+**JSON View:** `User.UserDetail`
 
 ---
 
-## GET /api/users/username/{username}
+### 5. Update User
 
-Get user by username.
+**Endpoint:** `PUT /api/users/{id}`
 
-**Authorization:** `ROLE_ADMIN` required
+**Authorization:** `@PreAuthorize("hasRole('ADMIN')")`
 
-**Path Parameters:**
-- `username`: Username string
-
-**Response:**
-```json
-{
-  "data": {
-    "id": "123e4567-e89b-12d3-a456-426614174000",
-    "username": "johndoe",
-    "email": "john@example.com"
-  }
-}
-```
-
-**Status Codes:**
-- `200 OK`: Success
-- `403 Forbidden`: Insufficient permissions
-- `404 Not Found`: User not found
-
----
-
-## PUT /api/users/{id}
-
-Update user information.
-
-**Authorization:** `ROLE_ADMIN` required
+**Description:** Updates an existing user's information.
 
 **Path Parameters:**
-- `id`: User UUID
+- `id` (UUID) - User ID
 
-**Request Body:**
+**Request Body:** `UserUpdateRequest`
 ```json
 {
   "email": "newemail@example.com",
-  "isActive": true
+  "isActive": true,
+  ... 
 }
 ```
 
-**Response:**
+**Response:** `200 OK`
 ```json
 {
   "data": {
-    "id":  "123e4567-e89b-12d3-a456-426614174000",
-    "username": "johndoe",
-    "email": "newemail@example.com",
-    "isActive": true,
-    "updatedAt": "2025-12-26T10:00:00Z"
+    "id": "uuid",
+    "username": "john. doe",
+    ... 
   }
 }
 ```
 
-**Status Codes:**
-- `200 OK`: User updated successfully
-- `403 Forbidden`: Insufficient permissions
-- `404 Not Found`: User not found
+**JSON View:** `User.UserDetail`
+
+---
+
+### 6. Delete User
+
+**Endpoint:** `DELETE /api/users/{id}`
+
+**Authorization:** `@PreAuthorize("hasRole('ADMIN')")`
+
+**Description:** Deletes a user by their UUID.
+
+**Path Parameters:**
+- `id` (UUID) - User ID
+
+**Response:** `204 No Content`
+
+**Error Response:** `404 Not Found` - User not found
+
+---
+
+### 7. Reset Password
+
+**Endpoint:** `POST /api/users/{id}/reset-password`
+
+**Authorization:** `@PreAuthorize("@securityService.canAccessIdUser(authentication, #id)")`
+
+**Description:** Allows a user to reset their own password.
+
+**Path Parameters:**
+- `id` (UUID) - User ID
+
+**Request Body:** `ChangePasswordRequest`
+```json
+{
+  "newPassword":  "NewSecurePassword123!"
+}
+```
+
+**Response:** `204 No Content`
+
+**Validation:**
+- Request body must be valid according to `ChangePasswordRequest` validation rules
+
+---
+
+### 8. Reset User (Admin)
+
+**Endpoint:** `PUT /api/users/reset`
+
+**Authorization:** `@PreAuthorize("hasRole('ADMIN')")`
+
+**Description:** Allows an administrator to reset a user's account (typically resets password or reactivates account).
+
+**Request Body:** `ResetUserRequest`
+```json
+{
+  "username":  "john.doe"
+}
+```
+
+**Response:** `204 No Content`
+
+**Validation:**
+- Request body must be valid according to `ResetUserRequest` validation rules
+- Authenticated user must have ADMIN role
+
+---
+
+## Models
+
+### UserUpdateRequest
+Fields vary based on implementation, typically includes:
+- `email` (String, optional)
+- `isActive` (Boolean, optional)
+- Other user-specific fields
+
+### ChangePasswordRequest
+- `newPassword` (String, required) - New password for the user
+
+### ResetUserRequest
+- `username` (String, required) - Username of the user to reset
+
+---
+
+## Security Notes
+
+- Most endpoints require authentication
+- Admin-only endpoints:  `GET /page`, `GET /username/{username}`, `PUT /{id}`, `DELETE /{id}`, `PUT /reset`
+- User-specific access controlled by `@securityService` methods for personal data access
+- Password reset endpoints have different authorization levels (self-service vs admin)
+
+---
+
+## Related Endpoints
+
+- [Authentication Endpoints](./Auth-Endpoints) - For login and token management
+- [Person Management Endpoints](./Person-Management-Endpoints) - For person-related operations
+```
