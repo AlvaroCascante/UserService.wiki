@@ -88,7 +88,7 @@ Manage user accounts and credentials.
 | `/api/users/username/{username}` | GET | ADMIN | Get user by username |
 | `/api/users/{id}` | PUT | ADMIN | Update user information |
 | `/api/users/{id}` | DELETE | ADMIN | Delete a user |
-| `/api/users/{id}/reset-password` | POST | ID ownership | Reset user password |
+| `/api/users/{id}/change-password` | POST | ID ownership | Change user password |
 
 ---
 
