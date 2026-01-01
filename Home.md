@@ -51,7 +51,7 @@ Endpoints for user authentication and password management.
 
 | Path | Method | Role/Ownership | Description |
 |------|--------|----------------|-------------|
-| `/api/auth/login` | POST | None (public) | Authenticate user and get access tokens for an application |
+| `/api/auth/login` | POST | Basic User/Pass | Authenticate user and get access tokens for an application |
 | `/api/auth/refresh` | POST | None (public) | Refresh access token using refresh token |
 | `/api/auth/forgot-password` | POST | None (public) | Request password recovery for a user |
 
